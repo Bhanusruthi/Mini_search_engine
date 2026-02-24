@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Google Search</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #4285F4;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            width: 500px;
+            height: 40px;
+            font-size: 18px;
+            padding: 5px 10px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #4285F4;
+            box-shadow: 0 0 5px rgba(66,133,244,0.5);
+        }
+
+        .search-button {
+            height: 40px;
+            font-size: 16px;
+            padding: 0 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4285F4;
+            color: white;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background-color: #357ae8;
+        }
+
+        .results {
+            margin-top: 40px;
+            text-align: left;
+            width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+        }
+
+        .result-item a {
+            font-size: 18px;
+            color: #1a0dab;
+            text-decoration: none;
+        }
+
+        .result-item a:hover {
+            text-decoration: underline;
+        }
+
+        .score {
+            font-size: 14px;
+            color: gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Mini Google</h1>
+
+    <form method="POST">
+        <input class="search-box" type="text" name="query" placeholder="Search anything..." required>
+        <button class="search-button" type="submit">Search</button>
+    </form>
+
+    <div class="results">
+
+        {% if results %}
+            {% for url, score in results %}
+                {% if score > 0 %}
+                    <div class="result-item">
+                        <a href="{{ url }}" target="_blank">{{ url }}</a><br>
+                        <span class="score">Score: {{ score }}</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
