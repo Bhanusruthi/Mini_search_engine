@@ -1,70 +1,155 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mini Google Search</title>
 
     <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
-            text-align: center;
-            margin-top: 100px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        h1 {
-            font-size: 40px;
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #eef3ff);
+            color: #202124;
+            min-height: 100vh;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: auto;
+            padding-top: 80px;
+        }
+
+        /* Logo */
+        .logo {
+            text-align: center;
+            font-size: 52px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            letter-spacing: -2px;
+        }
+
+        .blue {
             color: #4285F4;
-            margin-bottom: 30px;
+        }
+
+        .red {
+            color: #EA4335;
+        }
+
+        .yellow {
+            color: #FBBC05;
+        }
+
+        .green {
+            color: #34A853;
+        }
+
+        /* Search form */
+        .search-form {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 1px solid #dfe1e5;
+            border-radius: 30px;
+            padding: 6px 8px 6px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .search-form:hover,
+        .search-form:focus-within {
+            box-shadow: 0 6px 22px rgba(66, 133, 244, 0.18);
+            border-color: transparent;
+        }
+
+        .search-icon {
+            font-size: 20px;
+            color: #9aa0a6;
+            margin-right: 12px;
         }
 
         .search-box {
-            width: 500px;
-            height: 40px;
-            font-size: 18px;
-            padding: 5px 10px;
-            border-radius: 25px;
-            border: 1px solid #ccc;
+            flex: 1;
+            height: 45px;
+            border: none;
             outline: none;
+            font-size: 17px;
+            background: transparent;
+            color: #202124;
         }
 
-        .search-box:focus {
-            border-color: #4285F4;
-            box-shadow: 0 0 5px rgba(66,133,244,0.5);
+        .search-box::placeholder {
+            color: #9aa0a6;
         }
 
         .search-button {
-            height: 40px;
-            font-size: 16px;
-            padding: 0 20px;
-            margin-left: 10px;
+            height: 45px;
+            padding: 0 25px;
             border: none;
-            border-radius: 20px;
-            background-color: #4285F4;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #4285F4, #3367d6);
             color: white;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .search-button:hover {
-            background-color: #357ae8;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(66, 133, 244, 0.3);
         }
 
+        /* Results section */
         .results {
-            margin-top: 40px;
-            text-align: left;
-            width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            margin-top: 50px;
+        }
+
+        .results-heading {
+            font-size: 14px;
+            color: #70757a;
+            margin-bottom: 20px;
         }
 
         .result-item {
-            margin-bottom: 15px;
+            background-color: white;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+        }
+
+        .result-url {
+            font-size: 13px;
+            color: #188038;
+            margin-bottom: 8px;
+            word-break: break-all;
         }
 
         .result-item a {
-            font-size: 18px;
+            display: inline-block;
+            font-size: 20px;
             color: #1a0dab;
             text-decoration: none;
+            margin-bottom: 10px;
+            word-break: break-word;
         }
 
         .result-item a:hover {
@@ -72,37 +157,129 @@
         }
 
         .score {
-            font-size: 14px;
-            color: gray;
+            display: inline-block;
+            font-size: 13px;
+            color: #5f6368;
+            background-color: #f1f3f4;
+            padding: 5px 10px;
+            border-radius: 12px;
         }
 
-    </style>
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-bottom: 25px;
+            color: #9aa0a6;
+            font-size: 13px;
+        }
 
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+                padding-top: 50px;
+            }
+
+            .logo {
+                font-size: 40px;
+            }
+
+            .search-form {
+                padding-left: 15px;
+            }
+
+            .search-button {
+                padding: 0 16px;
+            }
+
+            .result-item {
+                padding: 17px;
+            }
+
+            .result-item a {
+                font-size: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Mini Google</h1>
+    <div class="container">
 
-    <form method="POST">
-        <input class="search-box" type="text" name="query" placeholder="Search anything..." required>
-        <button class="search-button" type="submit">Search</button>
-    </form>
+        <!-- Logo -->
+        <div class="logo">
+            <span class="blue">M</span><span class="red">i</span><span class="yellow">n</span><span class="blue">i</span>
+            <span class="green">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+        </div>
 
-    <div class="results">
+        <!-- Search Bar -->
+        <form method="POST" class="search-form">
 
-        {% if results %}
-            {% for url, score in results %}
-                {% if score > 0 %}
-                    <div class="result-item">
-                        <a href="{{ url }}" target="_blank">{{ url }}</a><br>
-                        <span class="score">Score: {{ score }}</span>
-                    </div>
-                {% endif %}
-            {% endfor %}
-        {% endif %}
+            <span class="search-icon">⌕</span>
+
+            <input
+                class="search-box"
+                type="text"
+                name="query"
+                placeholder="Search the web..."
+                autocomplete="off"
+                required
+            >
+
+            <button class="search-button" type="submit">
+                Search
+            </button>
+
+        </form>
+
+        <!-- Search Results -->
+        <div class="results">
+
+            {% if results %}
+
+                <div class="results-heading">
+                    Most relevant search results
+                </div>
+
+                {% for url, score in results %}
+
+                    {% if score > 0 %}
+
+                        <div class="result-item">
+
+                            <div class="result-url">
+                                {{ url }}
+                            </div>
+
+                            <a href="{{ url }}" target="_blank">
+                                Visit this webpage
+                            </a>
+
+                            <br>
+
+                            <span class="score">
+                                Relevance Score: {{ "%.4f"|format(score) }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Mini Search Engine • Built with Python, Flask & TF-IDF
+        </div>
 
     </div>
 
 </body>
 </html>
+```
